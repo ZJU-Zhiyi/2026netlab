@@ -1,0 +1,1019 @@
+<!DOCTYPE html><html lang="zh" class="no-js"><head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://zju-zhiyi.github.io/2026netlab/lab5/">
+      
+      
+        <link rel="prev" href="../lab4/">
+      
+      
+        <link rel="next" href="../%E4%BA%8C%E5%B1%82%E4%BA%A4%E6%8D%A2%E6%9C%BA/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>Lab5 - 2026 计算机网络实验文档</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../css/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <link href="../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#lab-5-tcp" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href=".." title="2026 计算机网络实验文档" class="md-header__button md-logo" aria-label="2026 计算机网络实验文档" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"></path></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            2026 计算机网络实验文档
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Lab5
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required="">
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix="">
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="2026 计算机网络实验文档" class="md-nav__button md-logo" aria-label="2026 计算机网络实验文档" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"></path></svg>
+
+    </a>
+    2026 计算机网络实验文档
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix="">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    主页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lab1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lab2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lab3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lab4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab5
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1 引言
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2 三次握手与四次挥手
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2 三次握手与四次挥手">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 三次握手
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 四次挥手
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-rst" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 RST 标志
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3 你的任务
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3 你的任务">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 代码实现
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 测试环节
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.2 测试环节">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#321" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2.1 实验代码测试
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#322-webget" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2.2 Webget 模块替换测试
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#323" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2.3 最终模拟终端测试
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../%E4%BA%8C%E5%B1%82%E4%BA%A4%E6%8D%A2%E6%9C%BA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    选做1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../%E4%B8%89%E5%B1%82%E4%BA%A4%E6%8D%A2%E6%9C%BA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    选做2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1 引言
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2 三次握手与四次挥手
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2 三次握手与四次挥手">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 三次握手
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 四次挥手
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-rst" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 RST 标志
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3 你的任务
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3 你的任务">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 代码实现
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 测试环节
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.2 测试环节">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#321" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2.1 实验代码测试
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#322-webget" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2.2 Webget 模块替换测试
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#323" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2.3 最终模拟终端测试
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="lab-5-tcp">Lab 5 综合实验：完整的 TCP 实现</h1>
+<div class="admonition warning">
+<p class="admonition-title">注意</p>
+<p>实验报告提交截止时间为 2026 年 12 月 13 日 23:59。</p>
+<p>提交作业时请同时提交实验报告和源代码（可以只提交已修改的部分）。</p>
+</div>
+<h2 id="1">1 引言</h2>
+<p>在上一次实验中，我们实现了 TCPReceiver 和 TCPSender。本次实验将由 TCPConnection 协调这两个模块，管理双向字节流、确认信息、连接建立和关闭，并通过 TCP/IP 协议栈完成端到端通信。具体而言，我们将：</p>
+<ul>
+<li>组合 TCPReceiver 和 TCPSender，同时接收和发送数据。</li>
+<li>实现 TCPConnection 的连接建立、半关闭、正常关闭与异常终止。</li>
+<li>将 TCP 与此前实现的网络接口、IP 路由整合，验证端到端通信。</li>
+</ul>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../assets/lab4/total.png" data-desc-position="bottom"><img alt="TCPConnection、TCPSender、TCPReceiver 与字节流结构图" src="../assets/lab4/total.png" style="display:block; margin:0 auto; width:80%; height:auto;"></a></p>
+<p>开始实验前，确认此前实现的 ByteStream、StreamReassembler、TCPReceiver、TCPSender、NetworkInterface 和 Router 均通过相应测试。</p>
+<h2 id="2">2 三次握手与四次挥手</h2>
+<p>TCP 是面向连接的传输层协议。一条连接通常经历<strong>连接建立、数据传输和连接释放</strong>三个阶段。建立连接时双方交换并确认初始序列号，通常称为“三次握手”；关闭时双方分别结束各自的发送方向，常见的四报文交互过程称为“四次挥手”。</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../assets/lab5/connection.png" data-desc-position="bottom"><img alt="TCP 连接建立、数据传输和连接释放的常见过程" src="../assets/lab5/connection.png" style="display:block; margin:0 auto; width:60%; height:auto;"></a></p>
+<h3 id="21">2.1 三次握手</h3>
+<p>以客户端主动连接、服务器端被动监听为例：</p>
+<ol>
+<li>客户端发送 SYN，序列号为 x，由 CLOSED 进入 SYN-SENT。</li>
+<li>服务器端在 LISTEN 状态收到 SYN，发送 SYN+ACK，序列号为 y、确认号为 x+1，并进入 SYN-RECEIVED。</li>
+<li>客户端收到 SYN+ACK 后发送 ACK，确认号为 y+1，并进入 ESTABLISHED；服务器端收到有效确认后也进入 ESTABLISHED。</li>
+</ol>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../assets/lab5/connestab.png" data-desc-position="bottom"><img alt="SYN、SYN+ACK 和 ACK 的三次握手交互" src="../assets/lab5/connestab.png" style="display:block; margin:0 auto; width:80%; height:auto;"></a></p>
+<div class="admonition note">
+<p class="admonition-title">确认号与握手重传</p>
+<p>ACK 是标志位，表示确认号字段有效；确认号是一个序列号值，表示接收方下一个期望的位置。SYN 占用一个序列号空间，因此确认 SYN 时需要加 1。</p>
+<p>第三次握手使服务器端确认客户端已收到服务器的初始序列号，也可以同时携带数据。如果纯 ACK 丢失，后续携带有效确认号的数据段也可能完成服务器端的握手；或者服务器端重传 SYN+ACK，由客户端再次确认。关键是确认号和连接状态满足处理条件，不能只凭 ACK 标志置 1 判断握手完成。</p>
+</div>
+<h3 id="22">2.2 四次挥手</h3>
+<p>以下以一端先主动关闭、另一端稍后关闭为例。主动关闭方可以是客户端，也可以是服务器端：</p>
+<ol>
+<li>主动关闭方在先前提交的数据发出后发送 FIN，进入 FIN-WAIT-1。FIN 标记本方向字节流结束。</li>
+<li>对端发送 ACK 并进入 CLOSE-WAIT；主动关闭方收到对本端 FIN 的确认后进入 FIN-WAIT-2。此时主动关闭方仍可接收，对端仍可继续发送数据。</li>
+<li>对端完成发送后发送 FIN，进入 LAST-ACK。</li>
+<li>主动关闭方确认对端 FIN 并进入 TIME-WAIT；对端收到确认后进入 CLOSED。主动关闭方等待 2×MSL 后关闭。</li>
+</ol>
+<p>ACK 与 FIN 可以合并发送，也可能出现同时关闭。因此，“四次挥手”描述常见情形，并非每条连接都严格交换四个独立报文。</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../assets/lab5/connclose.png" data-desc-position="bottom"><img alt="主动关闭、半关闭和双方结束字节流的常见交互" src="../assets/lab5/connclose.png" style="display:block; margin:0 auto; width:80%; height:auto;"></a></p>
+<div class="admonition note">
+<p class="admonition-title">TIME-WAIT 与实验中的 linger</p>
+<p>MSL 是 Maximum Segment Lifetime（报文段最大生存时间），表示旧报文段在网络中可能存在的最长时间。TIME-WAIT 为最终 ACK 丢失后响应重传 FIN、以及旧报文段退出网络留出时间。</p>
+<p>本实验使用 <code>10 * _cfg.rt_timeout</code> 作为简化的 linger 时长，单位为毫秒，不要求估算实际网络的 MSL。<code>_cfg.rt_timeout</code> 是初始重传超时配置，不是 Sender 指数退避后的当前 RTO。具体关闭条件见第 3.1 节的“决定何时结束”。</p>
+</div>
+<h3 id="23-rst">2.3 RST 标志</h3>
+<p>RST 表示连接复位。它可用于拒绝不存在的连接或中止已有连接；是否发送、如何接收处理，取决于 TCP 状态和报文有效性，不能笼统理解为“出现异常就自动发送 RST”。</p>
+<p>本实验要求：收到带 RST 标志的段后，将入站和出站字节流标记为错误并终止连接；本端因连续重传次数超过上限而放弃连接时，发送 RST 并终止。连接尚未正常关闭就析构时，也需要处理异常终止。</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../assets/lab4/tcpheader.png" data-desc-position="bottom"><img alt="TCP 首部中的 RST、SYN、FIN 和 ACK 等字段" src="../assets/lab4/tcpheader.png" style="display:block; margin:0 auto; width:80%; height:auto;"></a></p>
+<p>RST 可以同时携带 ACK 标志，具体标志取决于场景；它与 FIN 的正常关闭流程不同。本实验收到 RST 后不再走 FIN 握手，也不应产生 ACK/RST 循环应答。</p>
+<h2 id="3">3 你的任务</h2>
+<h3 id="31">3.1 代码实现</h3>
+<p>本次实验需要结合之前实现的 TCPReceiver 和 TCPSender，实现能够同时收发数据、管理连接状态的 TCPConnection。连接的主要状态切换可以看成一个有限状态机，如图所示。</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../assets/lab5/dfs.png" data-desc-position="bottom"><img alt="TCP 连接状态转换示意" src="../assets/lab5/dfs.png" style="display:block; margin:0 auto; width:80%; height:auto;"></a></p>
+<p>具体而言，你需要实现 <code>libsponge/tcp_connection.cc</code> 和 <code>libsponge/tcp_connection.hh</code> 中的函数，主要有以下四个部分：</p>
+<ol>
+<li>
+<p>接收部分</p>
+<div class="highlight"><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="nf">TCPConnection::segment_received</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">TCPSegment</span><span class="w"> </span><span class="o">&amp;</span><span class="n">seg</span><span class="p">);</span>
+<span class="c1">// 1. 如果连接已经终止，则不再处理新段；否则更新距最近一次接收段的计时。</span>
+<span class="c1">// 2. 如果设置了 RST 标志，将入站流和出站流都设置为错误状态，并终止连接。</span>
+<span class="c1">// 3. 将其他报文段交给 TCPReceiver，处理 seqno、SYN、payload 和 FIN。</span>
+<span class="c1">// 4. 如果设置了 ACK 标志，将 ackno 和窗口大小交给 TCPSender，并尝试填充发送窗口。</span>
+<span class="c1">// 5. 本端已有 ackno 时，对占用序列号空间的段发送 ACK。可以将确认信息</span>
+<span class="c1">//    搭载在待发送数据段中；没有其他段可发时，再生成空 ACK。</span>
+<span class="c1">// 6. 对 keep-alive 空探测段回复当前 ACK：本端 ackno 已存在、</span>
+<span class="c1">//    length_in_sequence_space() == 0，且 seg.header().seqno == ackno - 1。</span>
+<span class="c1">//    序列号比较使用 WrappingInt32 的循环语义。</span>
+<span class="c1">//</span>
+<span class="c1">// 注意：</span>
+<span class="c1">// - Keep-alive 不等同于所有序列号不可接受的段。</span>
+<span class="c1">// - 不要无条件对普通纯 ACK 再发 ACK，也不要对收到的 RST 循环应答。</span>
+<span class="c1">// - 被动建立连接时，需要协调 Sender 发出 SYN，再补充 Receiver 的 ACK，</span>
+<span class="c1">//   形成 SYN+ACK。</span>
+</code></pre></div>
+</li>
+<li>
+<p>发送部分</p>
+<div class="highlight"><pre><span></span><code><span class="c1">// TCPConnection 通过以下过程发送 TCPSegment：</span>
+<span class="c1">// 1. TCPSender 生成报文段，设置 seqno、SYN、FIN 和 payload，并加入待发送队列。</span>
+<span class="c1">// 2. TCPConnection 取出待发送段；如果 TCPReceiver 已有 ackno，则写入该确认号</span>
+<span class="c1">//    并设置 ACK 标志。尚无 ackno 时，不应伪造有效 ACK。</span>
+<span class="c1">// 3. 写入当前接收窗口，窗口值不得超过 TCP 首部 win 字段的 16 位上限。</span>
+<span class="c1">// 4. 将补充后的段放入 TCPConnection 的 segments_out() 队列，供调用方发送。</span>
+<span class="c1">//</span>
+<span class="c1">// connect()、write()、end_input_stream()、接收报文和计时等事件都可能触发发送。</span>
+<span class="c1">// 可以将公共的队列转移和首部补充过程封装为辅助方法。</span>
+</code></pre></div>
+</li>
+<li>
+<p>时间检测</p>
+<div class="highlight"><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="nf">TCPConnection::tick</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">ms_since_last_tick</span><span class="p">);</span>
+<span class="c1">// 调用方通过 ms_since_last_tick 推进时间，不需要在实现中读取系统时钟。</span>
+<span class="c1">// TCPConnection 需要：</span>
+<span class="c1">// 1. 推进本端接收计时，并将时间增量交给 TCPSender。</span>
+<span class="c1">// 2. 如果 _sender.consecutive_retransmissions() &gt; TCPConfig::MAX_RETX_ATTEMPTS，</span>
+<span class="c1">//    将两条流标记为错误，发送 RST 段并终止连接。</span>
+<span class="c1">// 3. 转移 Sender 因超时产生的待发送段，并检查连接是否满足正常关闭条件。</span>
+</code></pre></div>
+</li>
+<li>
+<p>决定何时结束</p>
+<ul>
+<li>
+<p><strong>异常终止</strong>：收到 RST 时，将两条字节流设为错误，并将 <code>_is_active</code> 设为 <code>false</code>。本端因连续重传次数超过上限，或连接未正常结束就析构时，也需要发送 RST 并终止连接。收到 RST 时无需再发送 RST；异常终止可能导致未确认或仍在途的数据丢失。</p>
+</li>
+<li>
+<p><strong>正常关闭</strong>：需要同时满足以下三个条件：</p>
+<ol>
+<li>入站流已按序接收全部数据和 FIN，即 <code>inbound_stream().input_ended()</code> 为真；不要求应用已读空接收缓冲区。</li>
+<li>出站字节流已到达 EOF，且 FIN 已发送。</li>
+<li>本端发送的全部序列号空间（包括 FIN）已被确认，没有未确认数据。</li>
+</ol>
+</li>
+<li>
+<p>满足上述条件后，还需要根据 <code>_linger_after_streams_finish</code> 判断是否等待：</p>
+<ul>
+<li>该变量初始为 <code>true</code>。若入站流先结束，而 Sender 尚未结束出站流，则将其设为 <code>false</code>。</li>
+<li>为 <code>false</code> 时，可以立即关闭连接。</li>
+<li>为 <code>true</code> 时，需要满足 <code>time_since_last_segment_received() &gt;= 10 * _cfg.rt_timeout</code> 才能关闭。</li>
+<li>每次收到新的入站段都要更新接收计时。在 linger 期间收到重传 FIN 时，应再次回复 ACK，并重新计算等待时间。</li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+<p>此外，还需要实现头文件中声明的 <code>connect()</code>、<code>write()</code>、<code>end_input_stream()</code>、<code>active()</code>、相关访问器和析构处理。<code>write()</code> 返回实际写入的字节数；<code>end_input_stream()</code> 只结束出站流，仍允许继续读取入站数据。</p>
+<h3 id="32">3.2 测试环节</h3>
+<h4 id="321">3.2.1 实验代码测试</h4>
+<p>完成代码并重新编译后，在 <code>/home/cs144/zju-comnet-labs-2026/build</code> 目录下运行 <code>make check</code> 进行测试。该目标会检查 TUN/TAP 设备，首次配置时按终端提示输入 sudo 密码。若实现正确，输出应类似如下内容（测试编号、数量和耗时可能不同）：</p>
+<div class="highlight"><pre><span></span><code>Test project /home/cs144/zju-comnet-labs-2026/build
+        Start   1: t_wrapping_ints_cmp
+  1/164 Test   #1: t_wrapping_ints_cmp ..............   Passed    0.00 sec
+
+...
+
+163/164 Test #168: t_isnD_128K_8K_L .................   Passed    0.28 sec
+        Start 169: t_isnD_128K_8K_lL
+164/164 Test #169: t_isnD_128K_8K_lL ................   Passed    0.67 sec
+
+100% tests passed, 0 tests failed out of 164
+
+Total Test time (real) =  46.21 sec
+[100%] Built target check
+</code></pre></div>
+<h4 id="322-webget">3.2.2 Webget 模块替换测试</h4>
+<p>在 Lab2 中，我们使用现成的 <code>TCPSocket</code> 实现了一个简易的 Webget。本次实验需要将其替换为自己实现的 TCP 协议栈，并重新测试。具体而言，修改 <code>apps/webget.cc</code>：</p>
+<ul>
+<li>将 <code>#include "socket.hh"</code> 替换为 <code>#include "tcp_sponge_socket.hh"</code>。</li>
+<li>将代码中的 <code>TCPSocket</code> 替换为 <code>FullStackSocket</code>。</li>
+<li>在 <code>get_URL()</code> 中读完 HTTP 响应、确认到达 EOF 后，调用 <code>socket.wait_until_closed();</code>。其中 <code>socket</code> 使用实际的 socket 变量名。</li>
+</ul>
+<p>完成后重新编译，在 <code>build/</code> 目录下运行 <code>make check_webget</code> 进行测试。<code>FullStackSocket</code> 使用 <code>tap10</code>，需先完成上一节的 TUN/TAP 配置，并确保虚拟机可以访问测试服务器。若实现正确，输出应类似如下内容：</p>
+<div class="highlight"><pre><span></span><code>Test project /home/cs144/zju-comnet-labs-2026/build
+    Start 31: t_webget
+1/1 Test #31: t_webget .........................   Passed    1.07 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   1.07 sec
+[100%] Built target check_webget
+</code></pre></div>
+<h4 id="323">3.2.3 最终模拟终端测试</h4>
+<p>开启两个终端，分别在 <code>build/</code> 目录下运行：</p>
+<ul>
+<li>服务器端：<code>./apps/lab4 server cs144.keithw.org 3000</code></li>
+<li>客户端：<code>./apps/lab4 client cs144.keithw.org 3001</code></li>
+</ul>
+<p>程序通过 UDP 转发服务连接两端，以上主机名和端口是该服务的地址及端口。可以在同一虚拟机打开两个终端完成测试；若课程另行分配了转发服务和端口组合，按分配信息替换。</p>
+<p>成功连接后，可以在任意一端输入文本并按回车发送，观察对端是否收到。测试数据至少包括你的<strong>学号和姓名</strong>。最后在两端分别按 <code>Ctrl+D</code> 结束输入，并等待双方正常退出。一端结束输入后，另一端仍可继续发送；不要用 <code>Ctrl+C</code> 代替正常关闭测试。</p>
+<p>将连接建立、双向数据传输和双方正常关闭后的终端截图放入实验报告。</p>
+<p>下图为尚未按 <code>Ctrl+D</code> 结束输入时的模拟传输示例：</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../assets/lab5/example.png" data-desc-position="bottom"><img alt="双端模拟传输的过程示例" src="../assets/lab5/example.png"></a></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+    
+  
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>
