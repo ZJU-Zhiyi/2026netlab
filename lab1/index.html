@@ -882,12 +882,18 @@
 </tr>
 <tr>
 <td>telnet</td>
-<td>连接WEB服务器的端口获得该网站的主页内容</td>
-<td><code>telnet xxx</code><br><code>GET / HTTP/1.1</code><br><code>HOST:xxx</code></td>
+<td>连接 HTTP 服务端口，手动发送请求并读取响应</td>
+<td><code>telnet cs144.keithw.org 80</code>，连接后发送下方的 HTTP 请求</td>
 <td><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../assets/lab1/telnet.png" data-desc-position="bottom"><img alt="" src="../assets/lab1/telnet.png"></a></td>
 </tr>
 </tbody>
 </table>
+<p>使用 Telnet 获取网页时，先运行 <code>telnet cs144.keithw.org 80</code>。连接成功后，依次输入下面三行，每行按一次回车，最后再按一次回车发送空行，结束请求头。</p>
+<div class="highlight"><pre><span></span><code><span class="nf">GET</span> <span class="nn">/hello</span> <span class="kr">HTTP</span><span class="o">/</span><span class="m">1.1</span>
+<span class="na">Host</span><span class="o">:</span> <span class="l">cs144.keithw.org</span>
+<span class="na">Connection</span><span class="o">:</span> <span class="l">close</span>
+</code></pre></div>
+<p>收到响应后，服务端会关闭连接。若改用其他网站，需确认其提供 HTTP 服务，并同步修改连接地址、请求路径和 <code>Host</code> 字段。使用 Telnet 访问 HTTP 时须明确指定服务端口，本例为 TCP 80。</p>
 <h3 id="21">2.1 你的任务</h3>
 <ol>
 <li>运行以上表格中所有的命令示例（ 11 个功能，route 相关命令有两个需要运行）。</li>
@@ -921,11 +927,9 @@
 <ul>
 <li><code>route add</code> 操作可能会报错：“请求时操作需要提升”，需要以管理员身份打开 <code>cmd</code> 或 <code>powershell</code>。</li>
 <li>部分电脑输入 <code>telnet</code> 指令成功连接后会进入黑色窗口，此时输入键盘可能并不会显示在终端上，但后台仍然在读入。可以盲打指令进行下一步操作，输入完成后需要键入两次回车才算完毕。</li>
-<li>使用 <code>telnet</code> 连接后，注意第二句命令 <code>GET / HTTP/1.1</code> 中 <code>/</code> 附近的空格，第一个有空格第二个没有。</li>
-<li>在执行 <code>telnet</code> 指令时可能遇见类似报错：“telnet不是内部指令”，可参考<a href="https://blog.csdn.net/qq_36292543/article/details/119645130">win10 telnet不是内部或外部命令（已解决）</a></li>
-<li>若出现类似报错：“23端口连接失败”，可以在切换其他端口（如80等）重试。在命令 <code>telnet xxx</code> 后加上端口号即可，即 <code>telnet xxx yy</code>，yy指端口号。
-  若仍不行，可考虑下载 telnetSetup.exe 重启：<a href="https://blog.csdn.net/qq_43779149/article/details/119141334">win10 Telnet服务器 解决telnet正在连接127.0.0.1...无法打开到主机的连接 在端口 23: 连接失败</a></li>
-<li>若仍无法连接，可考虑：<a href="https://blog.csdn.net/alicee_2012/article/details/123128099">Telnet访问百度www.baidu.com_alicee_2012的博客-CSDN博客_telnet 百度</a></li>
+<li>HTTP 请求行的格式为 <code>GET /hello HTTP/1.1</code>，方法、路径和协议版本之间各有一个空格；<code>Host</code> 字段应与连接的 HTTP 服务一致。</li>
+<li>若提示“telnet 不是内部或外部命令”，在 Windows 的“启用或关闭 Windows 功能”中勾选“Telnet 客户端”，完成后重新打开终端。</li>
+<li>若无法连接，核对命令是否明确指定 HTTP 服务端口 <code>80</code>，再检查目标服务、DNS 和网络是否可用。若目标只提供 HTTPS 服务，可换用本节给出的 HTTP 测试地址。</li>
 </ul>
 </div>
 

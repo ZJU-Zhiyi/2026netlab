@@ -979,31 +979,36 @@ Total Test time (real) =   1.07 sec
 [100%] Built target check_webget
 </code></pre></div>
 <h4 id="323">3.2.3 最终模拟终端测试</h4>
-<p>开启两个终端，分别在 <code>build/</code> 目录下运行：</p>
-<ul>
-<li>服务器端：<code>./apps/lab4 server cs144.keithw.org 3000</code></li>
-<li>客户端：<code>./apps/lab4 client cs144.keithw.org 3001</code></li>
-</ul>
-<p>程序通过 UDP 转发服务连接两端，以上主机名和端口是该服务的地址及端口。可以在同一虚拟机打开两个终端完成测试；若上述端口被占用，可以自己选择合适的空闲端口号，按分配信息替换。</p>
+<p>本节在同一虚拟机中使用本地 UDP 中继连接两端。使用课程仓库更新后的 <code>apps/bouncer.cc</code>，其固定绑定回环地址 <code>127.0.0.1</code> 的 UDP 3000、3001 两个端口。修改源码后，先在 <code>build/</code> 目录重新编译：</p>
+<div class="highlight"><pre><span></span><code>cmake<span class="w"> </span>--build<span class="w"> </span>.<span class="w"> </span>--target<span class="w"> </span>bouncer<span class="w"> </span>lab4
+</code></pre></div>
+<p>打开三个终端，均进入 <code>build/</code> 目录，依次启动中继、服务器端和客户端。</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># 终端 1，先启动本地中继</span>
+./apps/bouncer
+
+<span class="c1"># 终端 2，启动服务器端</span>
+./apps/lab4<span class="w"> </span>server<span class="w"> </span><span class="m">127</span>.0.0.1<span class="w"> </span><span class="m">3000</span>
+
+<span class="c1"># 终端 3，启动客户端</span>
+./apps/lab4<span class="w"> </span>client<span class="w"> </span><span class="m">127</span>.0.0.1<span class="w"> </span><span class="m">3001</span>
+</code></pre></div>
+<p>中继启动后应显示 <code>Local relay ready: UDP 127.0.0.1:3000 &lt;-&gt; 127.0.0.1:3001</code>。这里的 3000、3001 是中继使用的一对 UDP 端口。两端程序启动时会发送空 UDP 数据报登记源地址，中继再将收到的非空载荷原样转发给另一端。本地测试无需访问外部中继，也无需修改虚拟机的 NAT 或桥接配置。</p>
 <p>成功连接后，可以在任意一端输入文本并按回车发送，观察对端是否收到。测试数据至少包括你的<strong>学号和姓名</strong>。最后在两端分别按 <code>Ctrl+D</code> 结束输入，并等待双方正常退出。一端结束输入后，另一端仍可继续发送；不要用 <code>Ctrl+C</code> 代替正常关闭测试。</p>
-<p>将连接建立、双向数据传输和双方正常关闭后的终端截图放入实验报告。</p>
+<p>双方退出后，在中继终端按 <code>Ctrl+C</code> 停止 <code>bouncer</code>。将连接建立、双向数据传输和双方正常关闭后的终端截图放入实验报告。</p>
 <p>下图为尚未按 <code>Ctrl+D</code> 结束输入时的模拟传输示例：</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../assets/lab5/example.png" data-desc-position="bottom"><img alt="双端模拟传输的过程示例" src="../assets/lab5/example.png"></a></p>
 <div class="admonition note">
 <p class="admonition-title">双端测试常见问题</p>
-<p>在进行最后的双端模拟测试时，若出现服务端与客户端无法建立连接或连接超时的问题，其根本原因通常是 <code>cs144.keithw.org</code> 这个官方中继服务器目前很可能已经不再稳定或者实验虚拟机的外部网络环境受限，导致底层用于穿透的 UDP 报文无法正常完成双向转发。</p>
-<p>针对此问题，推荐尝试以下三种解决方案：</p>
+<p>本节可使用以下两种本地 UDP 转发方案。</p>
 <ol>
 <li>
-<p><strong>使用课程仓库自带的 <code>bouncer</code> 工具</strong>。<code>bouncer</code>是课程框架专门提供的本地 UDP 中继工具，只需在终端运行 <code>./apps/bouncer 3000</code> ，终端便会提示 <code>bouncer</code> 正在监听的待命端口，随后分别启动你的服务端和客户端程序，并将它们要连接的目标端口设置为 <code>bouncer</code> 提供的这两个端口即可。</p>
+<p><strong>使用课程仓库的 <code>bouncer</code> 工具</strong>。按上述三终端流程运行。旧版 <code>bouncer</code> 会尝试绑定大量端口；如果仍出现该现象，检查 <code>apps/bouncer.cc</code> 是否已更新为只创建一对端口，并重新编译、停止旧进程后再启动。该固定端口版本不读取命令行端口参数。若 3000 或 3001 被占用，可改用另一对空闲端口，同时修改源码中端口循环的起止值、启动提示和两端命令，再重新编译。</p>
 </li>
 <li>
-<p><strong>编写本地 Python 转发脚本</strong>。如果因环境原因无法使用 <code>bouncer</code>，可以通过 Python 编写一个简单的 UDP 转发脚本。程序需在本地回环地址（<code>127.0.0.1</code>）上绑定两个端口，运行后动态记录两端发送数据报的源地址，并将收到的非空数据载荷原样转发给另一端，从而实现本地流量的中转。</p>
-</li>
-<li>
-<p><strong>更改虚拟机网络模式为“桥接模式”</strong>。由于 VirtualBox 的默认 NAT 模式会限制虚拟机之间的二层通信，你可以尝试关闭虚拟机并进入设置界面，将网络适配器从“NAT 模式”更改为“桥接模式”，重启虚拟机使其获取到与宿主机同网段的 IP 地址，从而直接参与物理网络的通信。</p>
+<p><strong>编写本地 Python 转发脚本</strong>。也可通过 Python 编写一个 UDP 转发脚本，在 <code>127.0.0.1</code> 上绑定两个端口。收到数据报时先记录该端的源地址，包括空数据报；对端地址已知后，将收到的非空载荷通过对端对应的套接字原样转发。两端程序分别连接脚本绑定的两个端口。</p>
 </li>
 </ol>
+<p>若连接超时，先检查中继进程是否运行、两端是否使用同一对中继地址与端口，以及中继是否已登记双方源地址，再结合日志检查实验代码的 ARP、路由和 TCP 实现。不要仅凭超时就判定 TCP 实现或网络环境存在问题。</p>
 </div>
 
 

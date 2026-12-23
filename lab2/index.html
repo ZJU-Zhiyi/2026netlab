@@ -903,13 +903,12 @@ clang-tidy<span class="w"> </span>clang-format<span class="w"> </span>gcc-doc<sp
 <p><strong>Telnet</strong> 也是一种应用层程序。与浏览器不同，使用 Telnet 连接服务器时，需要手动输入 HTTP 请求报文。</p>
 <ol>
 <li>
-<p>在虚拟机中运行 <code>telnet cs144.keithw.org http [Enter]</code>。该命令会通过 HTTP 服务端口与 <code>cs144.keithw.org</code> 建立可靠的字节流连接。如果虚拟机配置正确且网络连接正常，你将看到以下输出：
-</p><div class="highlight"><pre><span></span><code>$ telnet cs144.keithw.org http
+<p>在虚拟机中运行 <code>telnet cs144.keithw.org http [Enter]</code>。该命令会通过 HTTP 服务端口与 <code>cs144.keithw.org</code> 建立可靠的字节流连接。如果虚拟机配置正确且网络连接正常，你将看到以下输出：</p>
+<div class="highlight"><pre><span></span><code>$ telnet cs144.keithw.org http
 Trying 104.196.238.229...
 Connected to cs144.keithw.org.
 Escape character is '^]'.
 </code></pre></div>
-按住 <code>Ctrl</code> 并按下 <code>]</code>，然后输入 <code>close</code> 退出连接。<p></p>
 </li>
 <li>
 <p>输入 <code>GET /hello HTTP/1.1 [Enter]</code>，指定请求的 URL 路径。</p>
@@ -940,6 +939,7 @@ Content-Type: text/plain
 Hello, CS144!
 Connection closed by foreign host.
 </code></pre></div>
+<p>若需要提前中止本次请求，可按 <code>Ctrl+]</code> 进入 Telnet 命令模式，再输入 <code>close</code> 关闭连接。正常测试时保持连接，先完成上述请求输入并读取响应，再等待服务端关闭连接。</p>
 <h2 id="3-webget">3 Webget</h2>
 <p>对比上述两个应用层程序可以发现，它们都建立在 <strong>socket</strong> 之上。Socket（套接字）是操作系统向应用程序提供的网络通信接口，它对 TCP、UDP 等传输层协议进行了抽象封装。应用程序通过 socket 建立连接并收发数据。本节将编写一个简短的应用层程序 <strong>webget</strong>，通过 Linux 内核提供的 <strong>stream socket</strong> 接口获取网页内容。</p>
 <h3 id="31">3.1 建立仓库</h3>
