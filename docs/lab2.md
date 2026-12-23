@@ -74,13 +74,13 @@ clang-tidy clang-format gcc-doc pkg-config glibc-doc tcpdump tshark libpcap-dev
 **Telnet** 也是一种应用层程序。与浏览器不同，使用 Telnet 连接服务器时，需要手动输入 HTTP 请求报文。
 
 1. 在虚拟机中运行 `telnet cs144.keithw.org http [Enter]`。该命令会通过 HTTP 服务端口与 `cs144.keithw.org` 建立可靠的字节流连接。如果虚拟机配置正确且网络连接正常，你将看到以下输出：
-```
-$ telnet cs144.keithw.org http
-Trying 104.196.238.229...
-Connected to cs144.keithw.org.
-Escape character is '^]'.
-```
-按住 `Ctrl` 并按下 `]`，然后输入 `close` 退出连接。
+
+    ```text
+    $ telnet cs144.keithw.org http
+    Trying 104.196.238.229...
+    Connected to cs144.keithw.org.
+    Escape character is '^]'.
+    ```
 
 2. 输入 `GET /hello HTTP/1.1 [Enter]`，指定请求的 URL 路径。
 3. 输入 `Host: cs144.keithw.org [Enter]`，指定请求的主机。
@@ -110,6 +110,8 @@ Content-Type: text/plain
 Hello, CS144!
 Connection closed by foreign host.
 ```
+
+若需要提前中止本次请求，可按 `Ctrl+]` 进入 Telnet 命令模式，再输入 `close` 关闭连接。正常测试时保持连接，先完成上述请求输入并读取响应，再等待服务端关闭连接。
 
 ## 3 Webget
 

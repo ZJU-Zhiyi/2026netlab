@@ -106,7 +106,18 @@ WireShark 中过滤器主要有两种：**显示过滤器**和**捕获过滤器*
 | route | 显示本机的路由表信息 &<br>并手工添加一个路由 | `route print` &<br> `route add xxx mask mmm yyy` | ![](./assets/lab1/route.png) |
 | netstat | 显示已经与本机建立TCP连接的端口、IP地址、连接状态等信息 | `netstat -n` | ![](./assets/lab1/netstat.png) |
 | NET SHARE | 显示局域网范围内某台机器的共享资源 | `NET SHARE` | ![](./assets/lab1/NET.png) |
-| telnet | 连接WEB服务器的端口获得该网站的主页内容 | `telnet xxx`<br>`GET / HTTP/1.1`<br>`HOST:xxx` | ![](./assets/lab1/telnet.png) |
+| telnet | 连接 HTTP 服务端口，手动发送请求并读取响应 | `telnet cs144.keithw.org 80`，连接后发送下方的 HTTP 请求 | ![](./assets/lab1/telnet.png) |
+
+使用 Telnet 获取网页时，先运行 `telnet cs144.keithw.org 80`。连接成功后，依次输入下面三行，每行按一次回车，最后再按一次回车发送空行，结束请求头。
+
+```http
+GET /hello HTTP/1.1
+Host: cs144.keithw.org
+Connection: close
+
+```
+
+收到响应后，服务端会关闭连接。若改用其他网站，需确认其提供 HTTP 服务，并同步修改连接地址、请求路径和 `Host` 字段。使用 Telnet 访问 HTTP 时须明确指定服务端口，本例为 TCP 80。
 
 ### 2.1 你的任务
 
@@ -134,8 +145,6 @@ WireShark 中过滤器主要有两种：**显示过滤器**和**捕获过滤器*
 !!! warning "注意"
     - `route add` 操作可能会报错：“请求时操作需要提升”，需要以管理员身份打开 `cmd` 或 `powershell`。
     - 部分电脑输入 `telnet` 指令成功连接后会进入黑色窗口，此时输入键盘可能并不会显示在终端上，但后台仍然在读入。可以盲打指令进行下一步操作，输入完成后需要键入两次回车才算完毕。
-    - 使用 `telnet` 连接后，注意第二句命令 `GET / HTTP/1.1` 中 `/` 附近的空格，第一个有空格第二个没有。
-    - 在执行 `telnet` 指令时可能遇见类似报错：“telnet不是内部指令”，可参考[win10 telnet不是内部或外部命令（已解决）](https://blog.csdn.net/qq_36292543/article/details/119645130)
-    - 若出现类似报错：“23端口连接失败”，可以在切换其他端口（如80等）重试。在命令 `telnet xxx` 后加上端口号即可，即 `telnet xxx yy`，yy指端口号。
-      若仍不行，可考虑下载 telnetSetup.exe 重启：[win10 Telnet服务器 解决telnet正在连接127.0.0.1...无法打开到主机的连接 在端口 23: 连接失败](https://blog.csdn.net/qq_43779149/article/details/119141334)
-    - 若仍无法连接，可考虑：[Telnet访问百度www.baidu.com_alicee_2012的博客-CSDN博客_telnet 百度](https://blog.csdn.net/alicee_2012/article/details/123128099)
+    - HTTP 请求行的格式为 `GET /hello HTTP/1.1`，方法、路径和协议版本之间各有一个空格；`Host` 字段应与连接的 HTTP 服务一致。
+    - 若提示“telnet 不是内部或外部命令”，在 Windows 的“启用或关闭 Windows 功能”中勾选“Telnet 客户端”，完成后重新打开终端。
+    - 若无法连接，核对命令是否明确指定 HTTP 服务端口 `80`，再检查目标服务、DNS 和网络是否可用。若目标只提供 HTTPS 服务，可换用本节给出的 HTTP 测试地址。
